@@ -1,0 +1,59 @@
+# Production Configuration
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+
+# Database Settings
+database:
+  type: "postgresql"
+  url: "${DATABASE_URL}"
+
+# Model Settings
+models:
+  structured:
+    type: "xgboost"
+    params:
+      max_depth: 8
+      n_estimators: 200
+  text:
+    type: "finbert"
+    model_name: "ProsusAI/finbert"
+  image:
+    type: "resnet"
+    model_name: "resnet50"
+
+# Data Sources
+data_sources:
+  market_data:
+    provider: "alpha_vantage"
+    api_key: "${ALPHA_VANTAGE_API_KEY}"
+  news_data:
+    provider: "bloomberg_api"
+    api_key: "${BLOOMBERG_API_KEY}"
+
+# Storage
+storage:
+  type: "s3"
+  bucket: "${S3_BUCKET_NAME}"
+  region: "${AWS_REGION}"
+
+# Cloud Settings
+cloud:
+  aws:
+    region: "${AWS_REGION}"
+    sagemaker_role: "${SAGEMAKER_ROLE_ARN}"
+  gcp:
+    project_id: "${GCP_PROJECT_ID}"
+    region: "${GCP_REGION}"
+
+# Monitoring
+monitoring:
+  prometheus:
+    enabled: true
+    port: 9090
+  logging:
+    level: "INFO"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

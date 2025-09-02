@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cloud-Native ML Platform</h1>
+            <p>Multi-Modal Stock Price Prediction</p>
+        </header>
+        
+        <main>
+            <div class="prediction-form">
+                <h2>Get Stock Prediction</h2>
+                <form id="predictionForm">
+                    <div class="form-group">
+                        <label for="ticker">Stock Ticker:</label>
+                        <input type="text" id="ticker" name="ticker" placeholder="e.g., AAPL" required>
+                    </div>
+                    <button type="submit">Predict</button>
+                </form>
+            </div>
+            
+            <div class="results" id="results" style="display: none;">
+                <h3>Prediction Results</h3>
+                <div id="predictionOutput"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

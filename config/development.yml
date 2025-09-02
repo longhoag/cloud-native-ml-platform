@@ -1,0 +1,45 @@
+# Development Configuration
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: true
+
+# Database Settings
+database:
+  type: "sqlite"
+  url: "sqlite:///dev.db"
+
+# Model Settings
+models:
+  structured:
+    type: "xgboost"
+    params:
+      max_depth: 6
+      n_estimators: 100
+  text:
+    type: "bert"
+    model_name: "bert-base-uncased"
+  image:
+    type: "resnet"
+    model_name: "resnet18"
+
+# Data Sources
+data_sources:
+  market_data:
+    provider: "yahoo_finance"
+    api_key: "${YAHOO_API_KEY}"
+  news_data:
+    provider: "news_api"
+    api_key: "${NEWS_API_KEY}"
+
+# Storage
+storage:
+  type: "local"
+  path: "./data"
+
+# Logging
+logging:
+  level: "DEBUG"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
